@@ -130,6 +130,24 @@ Whether to disable animations between tabs.
 
 - Type: `boolean`
 
+#### `searchActivation` <Badge text="iOS 26+" type="info" />
+
+Controls whether selecting a tab with `role: 'search'` also activates its search field. The field comes from the screen's search controller, for example `headerSearchBarOptions` in React Navigation's native stack.
+
+- Type: `'automatic' | 'searchTabSelection'`
+- Default: `undefined` (same as `automatic`)
+
+Options:
+
+- `automatic`: Platform determines the behavior
+- `searchTabSelection`: Selecting the search tab opens its search field in the tab bar
+
+The value is read when the tab view mounts. Later changes are ignored, unless you also change the `key` of the tab view.
+
+:::note
+This feature requires iOS 26.0 or later and is only available on iOS. On older versions, this prop is ignored.
+:::
+
 #### `hapticFeedbackEnabled`
 
 Whether to enable haptic feedback on tab press.

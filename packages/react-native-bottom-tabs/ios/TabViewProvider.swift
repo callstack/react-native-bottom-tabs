@@ -124,6 +124,9 @@ public final class TabInfo: NSObject {
     }
   }
 
+  /// Read once, when the view is set up. See `TabViewImpl.searchActivation`.
+  @objc public var searchActivation: NSString?
+
   @objc public var translucent: Bool = true {
     didSet {
       props.translucent = translucent
@@ -216,7 +219,10 @@ public final class TabInfo: NSObject {
       return
     }
 
-    self.hostingController = PlatformHostingController(rootView: TabViewImpl(props: props) { key in
+    self.hostingController = PlatformHostingController(rootView: TabViewImpl(
+      props: props,
+      searchActivation: SearchActivation(rawValue: searchActivation as? String ?? "")
+    ) { key in
       self.delegate?.onPageSelected(key: key, reactTag: self.reactTag)
     } onLongPress: { key in
       self.delegate?.onLongPress(key: key, reactTag: self.reactTag)
