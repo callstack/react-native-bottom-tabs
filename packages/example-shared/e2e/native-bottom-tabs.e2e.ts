@@ -93,6 +93,40 @@ describe('native bottom tab navigator with stacks', () => {
   });
 });
 
+describe('native bottom tab navigator with a search tab', () => {
+  test('opens the search field in the tab bar', async ({
+    app,
+    screen,
+    platform,
+  }) => {
+    test.skip(platform !== 'ios', 'searchActivation is iOS only');
+    await openExample(app, screen, 'Native Bottom Tabs with search');
+    // The field has to open in the tab bar after an update of the tabs too.
+    await button(screen, 'Update badge').tap();
+
+    await tab(screen, 'Search').tap();
+
+    const field = screen.getByRole('textbox', 'Search');
+    await expect(field).toBeVisible();
+    await expect(tab(screen, 'Albums')).toBeHidden();
+  });
+
+  test('keeps the tab bar when search activation is automatic', async ({
+    app,
+    screen,
+    platform,
+  }) => {
+    test.skip(platform !== 'ios', 'searchActivation is iOS only');
+    await openExample(app, screen, 'Native Bottom Tabs with search');
+    await button(screen, 'Toggle search activation').tap();
+
+    await tab(screen, 'Search').tap();
+
+    await expect(screen.getByText('Search screen')).toBeVisible();
+    await expect(tab(screen, 'Albums')).toBeVisible();
+  });
+});
+
 describe('native bottom tab navigator with an unmounted screen', () => {
   test('removes the tab and selects another one', async ({ app, screen }) => {
     await openExample(app, screen, 'Native Bottom Tabs unmounting');

@@ -6,6 +6,9 @@ import SwiftUI
 /// SwiftUI implementation of TabView used to render React Native views.
 struct TabViewImpl: View {
   @ObservedObject var props: TabViewProps
+  /// Fixed for the lifetime of the view: on iPhone Duo, UIKit throws "View has already been loaned out"
+  /// when SwiftUI changes the activation of a tab bar that is already on screen.
+  let searchActivation: SearchActivation?
   @Environment(\.colorScheme) private var colorScheme
   #if os(macOS)
     @Weak var tabBar: NSTabView?
@@ -46,6 +49,7 @@ struct TabViewImpl: View {
   var body: some View {
     tabContent
       .tabBarMinimizeBehavior(props.minimizeBehavior)
+      .tabSearchActivation(searchActivation)
       #if !os(tvOS) && !os(macOS) && !os(visionOS)
         .onTabItemEvent(disablePageAnimations: props.disablePageAnimations) { index, identifier, isLongPress in
           let item = identifier.flatMap { props.filteredItems.findByKey($0) }
@@ -692,6 +696,21 @@ extension View {
         } else {
           self
         }
+      } else {
+        self
+      }
+    #else
+      self
+    #endif
+  }
+
+  /// Don't set `UISearchTab.automaticallyActivatesSearch` from UIKit instead: SwiftUI resets it when
+  /// the `TabView` updates, and setting it again can crash on iOS 27.
+  @ViewBuilder
+  func tabSearchActivation(_ activation: SearchActivation?) -> some View {
+    #if compiler(>=6.2) && os(iOS)
+      if #available(iOS 26.0, *) {
+        self.tabViewSearchActivation(activation?.convert() ?? .automatic)
       } else {
         self
       }

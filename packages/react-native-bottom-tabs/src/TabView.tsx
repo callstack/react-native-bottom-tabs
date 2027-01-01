@@ -73,6 +73,11 @@ interface Props<Route extends BaseRoute> {
    */
   minimizeBehavior?: 'automatic' | 'onScrollDown' | 'onScrollUp' | 'never';
   /**
+   * What happens to the search field of a tab with `role: 'search'` when the tab is selected. (iOS 26+)
+   * Read when the tab view mounts. To change it later, change the `key` of the tab view too.
+   */
+  searchActivation?: 'automatic' | 'searchTabSelection';
+  /**
    * Active tab color.
    */
   tabBarActiveTintColor?: ColorValue;

@@ -62,6 +62,7 @@ export interface TabViewProps extends ViewProps {
   hapticFeedbackEnabled?: boolean;
   layoutDirection?: string;
   minimizeBehavior?: string;
+  searchActivation?: string;
   fontFamily?: string;
   fontWeight?: string;
   fontSize?: Int32;

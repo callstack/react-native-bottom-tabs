@@ -159,6 +159,10 @@ typedef NSObject TabInfo;
     _tabViewProvider.minimizeBehavior = RCTNSStringFromString(newViewProps.minimizeBehavior);
   }
 
+  if (oldViewProps.searchActivation != newViewProps.searchActivation) {
+    _tabViewProvider.searchActivation = RCTNSStringFromString(newViewProps.searchActivation);
+  }
+
   if (oldViewProps.disablePageAnimations != newViewProps.disablePageAnimations) {
     _tabViewProvider.disablePageAnimations = newViewProps.disablePageAnimations;
   }

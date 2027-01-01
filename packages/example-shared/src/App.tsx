@@ -40,6 +40,7 @@ import NativeBottomTabsUnmounting from './Examples/NativeBottomTabsUnmounting';
 import NativeBottomTabsCustomTabBar from './Examples/NativeBottomTabsCustomTabBar';
 import NativeBottomTabsFreezeOnBlur from './Examples/NativeBottomTabsFreezeOnBlur';
 import NativeBottomTabsScreenLayout from './Examples/NativeBottomTabsScreenLayout';
+import NativeBottomTabsSearch from './Examples/NativeBottomTabsSearch';
 import NativeBottomTabsLazy from './Examples/NativeBottomTabsLazy';
 import BottomAccessoryView from './Examples/BottomAccessoryView';
 import TabBarHidden from './Examples/TabBarHidden';
@@ -187,6 +188,12 @@ const examples = [
   {
     component: NativeBottomTabsScreenLayout,
     name: 'Native Bottom Tabs with screenLayout',
+  },
+  {
+    component: NativeBottomTabsSearch,
+    name: 'Native Bottom Tabs with search',
+    platform: 'ios',
+    screenOptions: { headerShown: false },
   },
   {
     component: NativeBottomTabsLazy,

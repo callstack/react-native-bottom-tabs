@@ -215,6 +215,9 @@ class RCTTabViewManager(context: ReactApplicationContext) :
   override fun setMinimizeBehavior(view: ReactBottomNavigationView?, value: String?) {
   }
 
+  override fun setSearchActivation(view: ReactBottomNavigationView?, value: String?) {
+  }
+
   companion object {
     const val NAME = "RNCTabView"
   }

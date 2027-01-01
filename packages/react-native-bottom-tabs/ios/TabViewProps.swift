@@ -28,6 +28,23 @@ internal enum MinimizeBehavior: String {
   #endif
 }
 
+internal enum SearchActivation: String {
+  case automatic
+  case searchTabSelection
+
+  #if compiler(>=6.2) && os(iOS)
+    @available(iOS 26.0, *)
+    func convert() -> TabSearchActivation {
+      switch self {
+      case .automatic:
+        return .automatic
+      case .searchTabSelection:
+        return .searchTabSelection
+      }
+    }
+  #endif
+}
+
 public enum TabBarRole: String {
   case search
   case prominent

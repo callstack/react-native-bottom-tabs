@@ -28,6 +28,7 @@
 @property(nonatomic, copy) NSString *layoutDirection;
 @property(nonatomic, copy) NSString *scrollEdgeAppearance;
 @property(nonatomic, copy) NSString *minimizeBehavior;
+@property(nonatomic, copy) NSString *searchActivation;
 @property(nonatomic) BOOL translucent;
 @property(nonatomic, strong) UIColor *barTintColor;
 @property(nonatomic, strong) UIColor *activeTintColor;
